@@ -21,7 +21,7 @@ On a Pi installed with `install.sh`, a host timer runs shortly after boot and ab
 
 Windows and bare Node check at launch and every 5 minutes. Disable with `AUTO_UPDATE=0`.
 
-Before switching, the new build must answer `/healthz`. If it fails, the previous version is put back and that release is skipped for a while so the device is not stuck in a loop.
+Before switching, the new build must answer `/healthz`. If it fails, the previous version is put back and that release is skipped for a while.
 
 ## Manual update
 
@@ -33,7 +33,7 @@ git clean -fd
 npm install --omit=dev
 ```
 
-Use `origin/Stable` or `origin/Update` instead of a tag when that is what you want. Then restart: `sqndash --restart`, or stop and `npm start`, or `docker compose up -d --build`.
+Then `sqndash --restart`, or stop and `npm start`, or `docker compose up -d --build`.
 
 ## Commands
 
@@ -44,19 +44,22 @@ sqndash --force-update
 sqndash --restart
 ```
 
-Windows: `.\sqndash.cmd` or `.\sqndash.ps1` from the project folder.
+Windows: `.\sqndash.cmd` from the project folder.
+
+Force update is also on the edit page footer (orange button when available):
+
+![Screens and backup](images/Edit-Screens-Backup.png)
 
 ## Maintainers: cut a release
 
 ```bash
 git checkout Stable && git pull
-# bump package.json, merge from Update if needed
 git tag v1.8.0
 git push origin v1.8.0
 ```
 
-Tags must match `vMAJOR.MINOR.PATCH`. Names like `v1.8.0-beta` are ignored on the stable channel.
+Tags must match `vMAJOR.MINOR.PATCH`.
 
 ## Settings across updates
 
-Settings live in `data/`, not in git. A copy is kept in `.squadron-dashboard-backup` next to the app folder. After an update, missing settings are restored from that backup when the app starts or when the next update runs.
+Settings live in `data/`, not in git. A copy sits in `.squadron-dashboard-backup` next to the app folder and is restored if needed after an update.

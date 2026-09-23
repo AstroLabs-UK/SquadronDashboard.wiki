@@ -1,12 +1,14 @@
 # Squadron Dashboard wiki
 
-Guides that would make the README too long. Short install and overview stay in the [README](https://github.com/AstroLabs-UK/SquadronDashboard#readme).
+Guides that would make the README too long. Short overview stays in the [README](https://github.com/AstroLabs-UK/SquadronDashboard#readme).
 
 Code: [AstroLabs-UK/SquadronDashboard](https://github.com/AstroLabs-UK/SquadronDashboard)
 
-## Pages
+![Room display](images/Dashboard.png)
 
-* [Install](Install) – Pi, Windows, Linux, Docker, kiosk
+## Guides
+
+* [Install](Install) – Pi, Windows, Linux, Docker
 * [Calendar](Calendar) – ICS and TimeTree
 * [Leaderboard](Leaderboard) – Google Sheet CSV
 * [Updates](Updates) – channels, tags, force update

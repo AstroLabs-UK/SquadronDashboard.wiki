@@ -6,6 +6,8 @@ On `/edit`, pick **Calendar source**: ICS import or TimeTree.
 
 Works with Google, Outlook, iCloud, or any calendar that gives a private iCal / subscribe URL.
 
+![ICS settings](images/Edit-Calendar-ICS.png)
+
 ### Google Calendar
 
 1. Open the squadron calendar → Settings for that calendar.
@@ -13,10 +15,6 @@ Works with Google, Outlook, iCloud, or any calendar that gives a private iCal / 
 3. Paste it on `/edit`, Save, then Test calendar.
 
 `webcal://` links are stored as `https://`.
-
-### What appears on the board
-
-Upcoming events only. Finished ones drop off. All-day and multi-day events work. Repeats, moved occurrences, and cancellations from the ICS file are applied.
 
 ### Uniform from events
 
@@ -32,33 +30,29 @@ Or in the title:
 Parade [Uniform: PT kit]
 ```
 
-Those fill the Uniform panel for this week and next. You can also type uniform rows by hand on `/edit`.
+You can also type uniform rows by hand:
+
+![Events and uniform](images/Edit-Events-Uniform.png)
 
 ## TimeTree
 
 Built into the dashboard. No extra process.
 
+![TimeTree settings](images/Edit-Calendar-TimeTree.png)
+
 1. Set source to TimeTree.
 2. Enter email and password, click Connect.
 3. Choose a calendar.
 4. Tick tags to filter the public list (none ticked = show everything).
-5. Optional: mark **Uniform tags** so those event titles feed the Uniform panel.
+5. Optional: mark Uniform tags so those event titles feed the Uniform panel.
 6. Save, then Test calendar.
 
-### Credentials
+Credentials stay in `data/data.json` on the device. The public API never gets the real password. Editors see `********` after save. Downloaded backups strip the password.
 
-Kept in `data/data.json` on the device only. The public API never gets the real password. Editors see `********` after save.
+Events refresh at most about every 10 minutes. If TimeTree is down, the last good list is kept for up to about a day. Tag names refresh about once a week.
 
-Downloaded backups strip the password. Restore keeps the password already on the Pi if the file had none.
+Uses the same unofficial API as [timetree-live-ics](https://github.com/mr-onadasky/timetree-live-ics). Fine on the same Pi as the rest of the app.
 
-### Refresh
+## Status
 
-Events update at most about every 10 minutes. If TimeTree is down, the last good list is kept for up to about a day. Tag names refresh about once a week so renames do not stick forever in the edit UI.
-
-Uses the same unofficial TimeTree web API as [timetree-live-ics](https://github.com/mr-onadasky/timetree-live-ics). A few HTTP calls on a timer. Fine on the same Pi as the rest of the app.
-
-## Status and stale banner
-
-`/status` shows whether the feed is configured, last fetch time, errors, and for TimeTree the calendar name, masked email, and tag counts.
-
-If the feed is offline or only serving cache, the public board shows an amber strip at the top.
+`/status` shows feed health. An amber strip appears on the public board if the calendar is offline or only serving cache.
