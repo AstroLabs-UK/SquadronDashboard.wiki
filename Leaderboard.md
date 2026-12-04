@@ -8,6 +8,17 @@ The board fetches a published CSV (usually Google Sheets).
 
 You need a name column and a points column. Headers are matched loosely (Name, Cadet, Points, Score, and similar). First row must be headers.
 
+An optional **Flight** column is used only to build the separate **flight totals** table. It is **not** shown next to each cadet on the individual list.
+
+## Individual vs flight
+
+| Panel | Shows |
+|-------|--------|
+| **Individual** | Rank, cadet name, points |
+| **Flight** | Rank, flight name, total points |
+
+**Show flight leaderboard** on `/edit` is **off by default**. Tick it if you want the flight panel beside the individual table.
+
 ## Publish from Google Sheets
 
 1. File → Share → Publish to web.
@@ -18,7 +29,7 @@ The device must fetch the URL without signing into Google.
 
 ## Check it
 
-Open `http://<device>:3000/api/leaderboard`. You should get JSON rows. Empty board usually means a bad URL, unpublished sheet, or odd headers. `/status` also reports CSV health.
+Open `http://<device>:3000/api/leaderboard`. You should get JSON rows (and `flightRows` when a flight column exists). Empty board usually means a bad URL, unpublished sheet, or odd headers. `/status` also reports CSV health.
 
 ![Status](images/Status.png)
 

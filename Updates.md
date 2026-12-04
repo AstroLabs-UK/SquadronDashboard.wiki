@@ -23,6 +23,18 @@ Windows and bare Node check at launch and every 5 minutes. Disable with `AUTO_UP
 
 Before switching, the new build must answer `/healthz`. If it fails, the previous version is put back and that release is skipped for a while.
 
+While an **automatic** update is applying, the **room screen stays on the dashboard** and shows a small spinner in the top-right of the header (logo and clock are slightly squeezed).
+
+## Force update
+
+**Force update** on `/edit` (orange button when available) downloads new code to disk.
+
+* Room screens go to the full **`/updating`** page for a force update.
+* Settings in `data/` are kept.
+* The new code is applied on the next process start — use **Restart now** (or reboot) when you want it live.
+
+![Screens and backup](images/Edit-Screens-Backup.png)
+
 ## Manual update
 
 ```bash
@@ -46,10 +58,6 @@ sqndash --restart
 
 Windows: `.\sqndash.cmd` from the project folder.
 
-Force update is also on the edit page footer (orange button when available):
-
-![Screens and backup](images/Edit-Screens-Backup.png)
-
 ## Maintainers: cut a release
 
 ```bash
@@ -62,4 +70,4 @@ Tags must match `vMAJOR.MINOR.PATCH`.
 
 ## Settings across updates
 
-Settings live in `data/`, not in git. A copy sits in `.squadron-dashboard-backup` next to the app folder and is restored if needed after an update.
+Settings live in `data/`, not in git. A copy sits in `.squadron-dashboard-backup` / `sqndash-data-backup` and is restored if needed after an update.

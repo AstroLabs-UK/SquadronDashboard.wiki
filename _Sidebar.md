@@ -7,6 +7,10 @@
   * [Docker](Install-Docker)
 * [Calendar](Calendar)
 * [Leaderboard](Leaderboard)
+* [Display & sleep](Display-Schedule)
+* [Custom boards](Custom-Boards)
+* [Mesh](Mesh)
+* [Edit tips](Edit-Tips)
 * [Updates](Updates)
 * [Troubleshooting](Troubleshooting)
 
